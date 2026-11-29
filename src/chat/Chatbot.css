@@ -1,0 +1,50 @@
+.po-chat {
+  position: fixed; z-index: 1001; right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: none; flex-direction: column; width: min(390px, calc(100vw - 24px));
+  height: min(550px, calc(100dvh - 38px)); overflow: hidden;
+  border: 1px solid #e4d6e0; border-radius: 22px;
+  background: #fffdfa; color: #301735; box-shadow: 0 20px 65px #30173542;
+  font-family: 'DM Sans Variable', Arial, sans-serif;
+  font-size: 16px; line-height: 1.45;
+}
+.po-chat--open { display: flex; }
+.po-chat button { cursor: pointer; }
+.po-chat__header {
+  flex: 0 0 auto; display: flex; align-items: center; gap: .62rem;
+  min-height: 72px; padding: .85rem; color: white; background: #301735;
+}
+.po-chat__mark { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 13px; background: #f46c28; color: #301735; }
+.po-chat__heading { min-width: 0; flex: 1; display: grid; gap: .1rem; }
+.po-chat__heading strong { font-size: .93rem; line-height: 1.15; }
+.po-chat__heading small { font-size: .76rem; color: #ecdae9; }
+.po-chat__header button { flex: 0 0 32px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: white; }
+.po-chat__header button:hover { background: #ffffff26; }
+.po-chat__messages { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: .75rem; padding: 1rem .9rem; scrollbar-color: #d6c6d4 transparent; }
+.po-chat__date { align-self: center; color: #847287; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+.po-chat__bubble { width: fit-content; max-width: 87%; padding: .76rem .9rem; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .88rem; }
+.po-chat__bubble--model { align-self: flex-start; background: #f4eef1; color: #301735; border-bottom-left-radius: 5px; }
+.po-chat__bubble--user { align-self: flex-end; background: #f46c28; color: #301735; border-bottom-right-radius: 5px; }
+.po-chat__bubble a { color: #a43e05; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.po-chat__bubble a svg { display: inline; margin-left: .2rem; vertical-align: middle; }
+.po-chat__actions { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; padding: .45rem .75rem .65rem; }
+.po-chat__actions button { min-height: 34px; padding: .35rem .35rem; border: 1px solid #dfc8d9; border-radius: 11px; background: #fff; color: #301735; font-size: .68rem; font-weight: 750; line-height: 1.15; }
+.po-chat__actions button:hover { border-color: #f46c28; background: #fff4ec; }
+.po-chat__actions button:disabled { opacity: .5; }
+.po-chat__form { flex: 0 0 auto; display: flex; align-items: center; gap: .5rem; margin: 0 .8rem; padding: .35rem .4rem .35rem .7rem; border: 1px solid #dfd1dc; border-radius: 16px; background: white; }
+.po-chat__form:focus-within { border-color: #f46c28; }
+.po-chat__form input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: #301735; font-size: .86rem; }
+.po-chat__form input::placeholder { color: #827482; }
+.po-chat__form button { flex: 0 0 36px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 11px; background: #f46c28; color: #301735; }
+.po-chat__form button:disabled { background: #eee7eb; color: #9b8e9b; }
+.po-chat__footer { flex: 0 0 auto; padding: .52rem .6rem .65rem; text-align: center; color: #756976; font-size: .68rem; }
+.po-chat__footer a { color: #a43e05; text-decoration: underline; text-underline-offset: 2px; }
+.po-chat__typing { display: flex; gap: .25rem; align-items: center; min-height: 36px; }
+.po-chat__typing i { width: 6px; height: 6px; border-radius: 50%; background: #8c708d; animation: po-chat-dot 1s infinite alternate; }
+.po-chat__typing i:nth-child(2) { animation-delay: .2s; }
+.po-chat__typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes po-chat-dot { to { opacity: .25; transform: translateY(-3px); } }
+@media (max-width: 600px) {
+  .po-chat { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 24px); height: min(620px, calc(100dvh - 24px - env(safe-area-inset-bottom))); border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .po-chat__typing i { animation: none; } }

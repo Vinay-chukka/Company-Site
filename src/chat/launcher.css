@@ -1,0 +1,14 @@
+.po-chat-root { position: relative; z-index: 1000; }
+.po-chat-launcher {
+  position: fixed; right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom)); z-index: 1000;
+  display: flex; align-items: center; gap: .55rem; min-height: 52px;
+  padding: .7rem 1.1rem; border: 0; border-radius: 999px;
+  background: #301735; color: white; box-shadow: 0 12px 32px #30173545;
+  font-weight: 750; font-size: .95rem;
+}
+.po-chat-launcher:hover { background: #492252; }
+.po-chat-launcher svg { width: 21px; height: 21px; stroke: #ff9b4a; }
+.po-chat-launcher--hidden { visibility: hidden; pointer-events: none; }
+@media (max-width: 420px) { .po-chat-launcher__label { display: none; } .po-chat-launcher { width: 54px; justify-content: center; padding: .7rem; } }
+@media (prefers-reduced-motion: no-preference) { .po-chat-launcher { transition: transform .2s ease, background .2s ease; } .po-chat-launcher:hover { transform: translateY(-2px); } }
