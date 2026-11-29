@@ -24,7 +24,7 @@ export const projects = [
 
     alt: 'Sai developer portfolio website displayed on a laptop and mobile phone',
 
-    projectLink:'https://saiyennu.github.io/portfolio/',
+    projectLink:'https://sai-portfolio.pageorigin.in/',
     features: [
       ['Developer introduction', 'A professional introduction highlighting the developer’s background and expertise.'],
       ['Technical Skills', 'A dedicated section showcasing programming languages, frameworks, and development tools.'],
