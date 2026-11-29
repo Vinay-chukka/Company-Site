@@ -14,7 +14,7 @@ export default function About() {
         <div>
           <p className="eyebrow">About Us</p>
           <h2 className="section-title">Creative Minds.<br />Digital <em>Ideas.</em></h2>
-          <p className="about-intro">PageOrigin is a web design and development studio based in Hyderabad, India. We build business websites, portfolios, landing pages and digital wedding invitations.
+          <p className="about-intro">PageOrigin, also searched as Page Origin, is a web design and development studio based in Hyderabad, India. We build business websites, portfolios, landing pages and digital wedding invitations.
 </p><p className="about-intro">With a blend of creativity, thoughtful design, and reliable development, we build digital experiences tailored to your vision and goals.
 </p>
           <div className="about-client-count">
