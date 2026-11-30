@@ -32,7 +32,7 @@ export async function handleChat(request, env) {
 
   // No AI calls until the secret and server-side safeguards are configured.
   if (!env?.GEMINI_API_KEY || !env.CHAT_RATE_LIMIT || !env.CHAT_GLOBAL_LIMIT || !env.CHAT_BUDGET) {
-    return json({ reply: human, source: 'fallback' });
+    return json({ reply: human, source: 'fallback', diagnostic: 'missing-configuration' });
   }
 
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -52,7 +52,7 @@ export async function handleChat(request, env) {
     // rate bindings. It must not be represented as an exact billing cap.
     await env.CHAT_BUDGET.put(budgetKey, String(used + 1), { expirationTtl: 172800 });
   } catch {
-    return json({ reply: human, source: 'fallback' });
+    return json({ reply: human, source: 'fallback', diagnostic: 'safeguard-error' });
   }
 
   const history = Array.isArray(payload.history) ? payload.history.slice(-6) : [];
@@ -74,13 +74,13 @@ export async function handleChat(request, env) {
       }),
       signal: controller.signal,
     });
-    if (!response.ok) return json({ reply: human, source: 'fallback' });
+    if (!response.ok) return json({ reply: human, source: 'fallback', diagnostic: `upstream-${response.status}` });
     const data = await response.json();
     const reply = data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
-    if (!reply) return json({ reply: human, source: 'fallback' });
+    if (!reply) return json({ reply: human, source: 'fallback', diagnostic: 'empty-response' });
     return json({ reply: reply.slice(0, 1600), source: 'ai' });
   } catch {
-    return json({ reply: human, source: 'fallback' });
+    return json({ reply: human, source: 'fallback', diagnostic: 'upstream-network' });
   } finally {
     clearTimeout(timeout);
   }
