@@ -32,7 +32,7 @@ export async function handleChat(request, env) {
 
   // No AI calls until the secret and server-side safeguards are configured.
   if (!env?.GEMINI_API_KEY || !env.CHAT_RATE_LIMIT || !env.CHAT_GLOBAL_LIMIT || !env.CHAT_BUDGET) {
-    return json({ reply: human, source: 'fallback', diagnostic: 'missing-configuration' });
+    return json({ reply: human, source: 'fallback', diagnostic: 'missing-configuration', missing: ['GEMINI_API_KEY', 'CHAT_RATE_LIMIT', 'CHAT_GLOBAL_LIMIT', 'CHAT_BUDGET'].filter(name => !env?.[name]) });
   }
 
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
