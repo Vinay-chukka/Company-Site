@@ -28,7 +28,7 @@ export default function ChatLauncher() {
     const focused = document.activeElement;
     if (focused instanceof HTMLElement && focused.closest('.po-chat')) focused.blur();
     setOpen(false);
-    requestAnimationFrame(() => launcher.current?.focus());
+    requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
   }
 
   function toggle() {
