@@ -13,13 +13,13 @@ const allowed = new Set([
 const anchorLabels = { '#contact': 'Contact Us', '#services': 'Services', '#projects': 'Projects', '#pricing': 'Pricing', '#project-form': 'Request a Quote' };
 const fallback = 'I cannot answer that reliably right now. Please use the contact form at #project-form or email hello@pageorigin.in.';
 
-function MessageText({ text }) {
+function MessageText({ text, onNavigate }) {
   const parts = text.split(/(https?:\/\/[^\s]+|#[a-z-]+|[\w.+-]+@[\w.-]+\.[a-z]{2,})/gi);
   return parts.map((part, index) => {
     const href = part.startsWith('#') ? part : part.includes('@') && !part.startsWith('http') ? `mailto:${part}` : part;
     const safe = /^#(?:contact|services|projects|pricing|project-form)$/.test(href) || allowed.has(href);
     return safe
-      ? <a key={index} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>{anchorLabels[part] || part}{href.startsWith('http') && <ExternalLink size={12} aria-hidden="true" />}</a>
+      ? <a key={index} href={href} onClick={href.startsWith('#') ? event => { event.preventDefault(); onNavigate(href); } : undefined} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>{anchorLabels[part] || part}{href.startsWith('http') && <ExternalLink size={12} aria-hidden="true" />}</a>
       : <React.Fragment key={index}>{part}</React.Fragment>;
   });
 }
@@ -77,12 +77,15 @@ export default function Chatbot({ open, onClose }) {
     if (!window.matchMedia('(max-width: 600px)').matches) field.current?.focus();
   }
 
+  function navigateToSection(href) {
+    onClose();
+    history.replaceState(null, '', href);
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   function actionClick(action) {
-    if (action.href) {
-      onClose();
-      document.querySelector(action.href)?.scrollIntoView({ behavior: 'smooth' });
-      history.replaceState(null, '', action.href);
-    } else submit(action.question);
+    if (action.href) navigateToSection(action.href);
+    else submit(action.question);
   }
 
   const lastRequirement = [...messages].reverse().find(item => item.role === 'user')?.text || 'I would like to discuss a website project.';
@@ -100,7 +103,7 @@ export default function Chatbot({ open, onClose }) {
       </header>
       <div ref={messagesArea} className="po-chat__messages" role="log" aria-live="polite" aria-relevant="additions text">
         <p className="po-chat__date">PAGEORIGIN SUPPORT</p>
-        {messages.map((item, index) => <div className={'po-chat__bubble po-chat__bubble--' + item.role} key={index}><MessageText text={item.text} /></div>)}
+        {messages.map((item, index) => <div className={'po-chat__bubble po-chat__bubble--' + item.role} key={index}><MessageText text={item.text} onNavigate={navigateToSection} /></div>)}
         {busy && <div className="po-chat__bubble po-chat__bubble--model po-chat__typing" role="status" aria-label="Assistant is typing"><i /><i /><i /></div>}
       </div>
       <div className="po-chat__actions" aria-label="Suggested actions">
