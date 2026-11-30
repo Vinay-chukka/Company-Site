@@ -45,6 +45,8 @@
 .po-chat__typing i:nth-child(3) { animation-delay: .4s; }
 @keyframes po-chat-dot { to { opacity: .25; transform: translateY(-3px); } }
 @media (max-width: 600px) {
-  .po-chat { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 24px); height: min(620px, calc(100dvh - 24px - env(safe-area-inset-bottom))); border-radius: 20px; }
+  .po-chat { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 24px); height: min(470px, 68dvh); border-radius: 20px; }
+  .po-chat:has(.po-chat__form:focus-within) .po-chat__actions { display: none; }
+  .po-chat:has(.po-chat__form:focus-within) .po-chat__footer { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .po-chat__typing i { animation: none; } }
