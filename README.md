@@ -54,7 +54,7 @@ GitHub checks show this repository uses Cloudflare **Workers Builds**. Its Worke
 
 ### Secure AI configuration
 
-1. Create a Gemini API key in Google AI Studio on a free-tier project. Check the model and actual quota available in that project. The default server model is `gemini-2.5-flash-lite`; `GEMINI_MODEL` may override it with a supported model. Do not enable paid billing to run this feature.
+1. Create a Gemini API key in Google AI Studio on a free-tier project. Check the model and actual quota available in that project. The default server model is `gemini-3.5-flash-lite`; `GEMINI_MODEL` may override it with a supported model. Do not enable paid billing to run this feature.
 2. In Cloudflare Workers settings, set `GEMINI_API_KEY` as an **encrypted secret**, and optionally set `GEMINI_MODEL` and `CHAT_DAILY_LIMIT` as server-side variables. Never use `VITE_` for the Gemini key. Keep production and preview settings separate.
 3. Create a free Workers KV namespace and bind it as `CHAT_BUDGET`. The Worker config defines two Cloudflare rate-limit bindings: `CHAT_RATE_LIMIT` (3 requests / 60 seconds per visitor key) and `CHAT_GLOBAL_LIMIT` (30 requests / 60 seconds per Cloudflare location, key `pageorigin-chat`). Use account-unique numeric namespace IDs if these conflict with existing bindings. The API fails closed to FAQ fallback until **all** of the key, both rate-limit bindings and KV binding exist.
 4. Redeploy the preview branch and test an open-ended question. The free-tier Gemini API may use submitted prompts and responses to improve Google's products. Ask visitors not to put personal or confidential information in chat; lead details belong in the existing contact form or a customer-initiated WhatsApp message.
