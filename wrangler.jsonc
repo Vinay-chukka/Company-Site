@@ -14,6 +14,9 @@
     { "name": "CHAT_GLOBAL_LIMIT", "namespace_id": "2402", "simple": { "limit": 30, "period": 60 } }
   ],
   "previews": {
+    "kv_namespaces": [
+      { "binding": "CHAT_BUDGET", "id": "6fd3056db36d46028a2d138edea17e8a" }
+    ],
     "ratelimits": [
       { "name": "CHAT_RATE_LIMIT", "namespace_id": "2403", "simple": { "limit": 3, "period": 60 } },
       { "name": "CHAT_GLOBAL_LIMIT", "namespace_id": "2404", "simple": { "limit": 30, "period": 60 } }
