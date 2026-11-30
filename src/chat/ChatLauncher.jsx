@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import './launcher.css';
 
@@ -8,6 +8,7 @@ export default function ChatLauncher() {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
+  const launcher = useRef(null);
 
   useEffect(() => {
     const footerLinks = document.querySelector('.footer-bottom');
@@ -19,15 +20,27 @@ export default function ChatLauncher() {
     return () => observer.disconnect();
   }, []);
 
+  function closeChat() {
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && focused.closest('.po-chat')) focused.blur();
+    setOpen(false);
+    if (!footerVisible) requestAnimationFrame(() => launcher.current?.focus());
+  }
+
   function toggle() {
     setLoaded(true);
-    setOpen(value => !value);
+    if (open) closeChat();
+    else {
+      launcher.current?.blur();
+      setOpen(true);
+    }
   }
 
   return (
     <div className="po-chat-root">
-      {loaded && <Suspense fallback={null}><Chatbot open={open} onClose={() => setOpen(false)} /></Suspense>}
+      {loaded && <Suspense fallback={null}><Chatbot open={open} onClose={closeChat} /></Suspense>}
       <button
+        ref={launcher}
         type="button"
         className={'po-chat-launcher' + (open || footerVisible ? ' po-chat-launcher--hidden' : '')}
         aria-label={open ? 'Close PageOrigin AI Assistant' : 'Open PageOrigin AI Assistant'}
