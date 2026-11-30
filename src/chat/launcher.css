@@ -18,5 +18,5 @@
 .po-chat-launcher--on-footer .po-chat-launcher__label { display: none; }
 .po-chat-launcher--above-footer-links { bottom: max(90px, calc(env(safe-area-inset-bottom) + 70px)); }
 .po-chat-launcher--hidden { visibility: hidden; pointer-events: none; }
-@media (max-width: 420px) { .po-chat-launcher__label { display: none; } .po-chat-launcher { width: 54px; justify-content: center; padding: .7rem; } }
+@media (max-width: 600px) { .po-chat-launcher__label { display: none; } .po-chat-launcher { width: 54px; justify-content: center; padding: .7rem; } }
 @media (prefers-reduced-motion: no-preference) { .po-chat-launcher { transition: transform .2s ease, background .2s ease; } .po-chat-launcher:hover { transform: translateY(-2px); } }
