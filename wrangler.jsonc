@@ -12,5 +12,11 @@
   "ratelimits": [
     { "name": "CHAT_RATE_LIMIT", "namespace_id": "2401", "simple": { "limit": 3, "period": 60 } },
     { "name": "CHAT_GLOBAL_LIMIT", "namespace_id": "2402", "simple": { "limit": 30, "period": 60 } }
-  ]
+  ],
+  "previews": {
+    "ratelimits": [
+      { "name": "CHAT_RATE_LIMIT", "namespace_id": "2403", "simple": { "limit": 3, "period": 60 } },
+      { "name": "CHAT_GLOBAL_LIMIT", "namespace_id": "2404", "simple": { "limit": 30, "period": 60 } }
+    ]
+  }
 }
