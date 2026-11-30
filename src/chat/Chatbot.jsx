@@ -91,7 +91,7 @@ export default function Chatbot({ open, onClose }) {
     : null;
 
   return (
-    <section className={'po-chat' + (open ? ' po-chat--open' : '')} aria-label="PageOrigin AI Assistant" aria-hidden={!open} onKeyDown={event => { if (event.key === 'Escape') { onClose(); event.stopPropagation(); } }}>
+    <section className={'po-chat' + (open ? ' po-chat--open' : '')} aria-label="PageOrigin AI Assistant" inert={!open} onKeyDown={event => { if (event.key === 'Escape') { onClose(); event.stopPropagation(); } }}>
       <header className="po-chat__header">
         <span className="po-chat__mark"><MessageCircle size={22} aria-hidden="true" /></span>
         <span className="po-chat__heading"><strong>PageOrigin AI Assistant</strong><small>Virtual assistant · Here to help</small></span>
