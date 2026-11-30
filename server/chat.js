@@ -60,7 +60,7 @@ export async function handleChat(request, env) {
     item && ['user', 'model'].includes(item.role) && typeof item.text === 'string' &&
     item.text.length <= 800 && !privateData.test(item.text)
   );
-  const model = /^gemini-[\w.-]+$/.test(env.GEMINI_MODEL || '') ? env.GEMINI_MODEL : 'gemini-2.5-flash-lite';
+  const model = /^gemini-[\w.-]+$/.test(env.GEMINI_MODEL || '') ? env.GEMINI_MODEL : 'gemini-3.5-flash-lite';
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
   try {
