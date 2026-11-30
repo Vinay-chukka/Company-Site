@@ -8,23 +8,27 @@ export default function ChatLauncher() {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
+  const [footerLinksVisible, setFooterLinksVisible] = useState(false);
   const launcher = useRef(null);
 
   useEffect(() => {
+    const footer = document.querySelector('.footer');
     const footerLinks = document.querySelector('.footer-bottom');
-    if (!footerLinks) return;
-    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting), {
+    if (!footer || !footerLinks) return;
+    const footerObserver = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    const linksObserver = new IntersectionObserver(([entry]) => setFooterLinksVisible(entry.isIntersecting), {
       rootMargin: '0px 0px 56px 0px',
     });
-    observer.observe(footerLinks);
-    return () => observer.disconnect();
+    footerObserver.observe(footer);
+    linksObserver.observe(footerLinks);
+    return () => { footerObserver.disconnect(); linksObserver.disconnect(); };
   }, []);
 
   function closeChat() {
     const focused = document.activeElement;
     if (focused instanceof HTMLElement && focused.closest('.po-chat')) focused.blur();
     setOpen(false);
-    if (!footerVisible) requestAnimationFrame(() => launcher.current?.focus());
+    requestAnimationFrame(() => launcher.current?.focus());
   }
 
   function toggle() {
@@ -42,7 +46,7 @@ export default function ChatLauncher() {
       <button
         ref={launcher}
         type="button"
-        className={'po-chat-launcher' + (open || footerVisible ? ' po-chat-launcher--hidden' : '')}
+        className={'po-chat-launcher' + (open ? ' po-chat-launcher--hidden' : '') + (footerVisible ? ' po-chat-launcher--on-footer' : '') + (footerLinksVisible ? ' po-chat-launcher--above-footer-links' : '')}
         aria-label={open ? 'Close PageOrigin AI Assistant' : 'Open PageOrigin AI Assistant'}
         aria-expanded={open}
         onClick={toggle}
