@@ -9,6 +9,9 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
+  "kv_namespaces": [
+    { "binding": "CHAT_BUDGET", "id": "e5c32c09cb46465f9ba3b8682f33b1a4" }
+  ],
   "ratelimits": [
     { "name": "CHAT_RATE_LIMIT", "namespace_id": "2401", "simple": { "limit": 3, "period": 60 } },
     { "name": "CHAT_GLOBAL_LIMIT", "namespace_id": "2402", "simple": { "limit": 30, "period": 60 } }
