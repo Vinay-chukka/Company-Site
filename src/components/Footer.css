@@ -281,6 +281,13 @@
 
   .footer-policy-links {
     flex-wrap: wrap;
+    gap: .45rem .8rem;
+  }
+
+  .footer-policy-links button + button {
+    border-left: 0;
+    margin-left: 0;
+    padding-left: 0;
   }
 
   /* Policy Content */

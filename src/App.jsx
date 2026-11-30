@@ -7,6 +7,7 @@ import About from './components/About.jsx';
 import Pricing from './components/Pricing.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import ChatLauncher from './chat/ChatLauncher.jsx';
 
 export default function App() {
   useEffect(() => {
@@ -28,6 +29,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ChatLauncher />
     </>
   );
 }

@@ -45,3 +45,26 @@ pageorgin/
 ```
 
 The four projects are portfolio concepts. Each card opens a dedicated detail page with a Back to Projects link. Ask About This Style preselects the matching project type in the contact form. The footer includes short starter privacy and terms copy that can be updated in `src/components/Footer.jsx`.
+
+## PageOrigin AI Assistant (feature branch)
+
+The floating assistant is loaded when opened. It answers common questions from `src/chat/knowledge.js` without a network call and uses `/api/chat` for questions requiring AI. The verified facts, starting prices and demo links in that file must be updated whenever the public service, pricing or project data changes. Unknown questions fall back to the contact form if AI is not configured or is unavailable. Contact details entered in chat are redirected to the contact form instead of being sent to the AI provider.
+
+GitHub checks show this repository uses Cloudflare **Workers Builds**. Its Worker entry (`worker/index.js`, configured in `wrangler.jsonc`) serves the static assets and handles `/api/chat`; a Pages Function wrapper (`functions/api/chat.js`) is included only for a future Pages deployment. A local Vite server has no Worker backend; FAQ answers still work there.
+
+### Secure AI configuration
+
+1. Create a Gemini API key in Google AI Studio on a free-tier project. Check the model and actual quota available in that project. The default server model is `gemini-3.5-flash-lite`; `GEMINI_MODEL` may override it with a supported model. Do not enable paid billing to run this feature.
+2. In Cloudflare Workers settings, set `GEMINI_API_KEY` as an **encrypted secret**, and optionally set `GEMINI_MODEL` and `CHAT_DAILY_LIMIT` as server-side variables. Never use `VITE_` for the Gemini key. Keep production and preview settings separate.
+3. Create a free Workers KV namespace and bind it as `CHAT_BUDGET`. The Worker config defines two Cloudflare rate-limit bindings: `CHAT_RATE_LIMIT` (3 requests / 60 seconds per visitor key) and `CHAT_GLOBAL_LIMIT` (30 requests / 60 seconds per Cloudflare location, key `pageorigin-chat`). Use account-unique numeric namespace IDs if these conflict with existing bindings. The API fails closed to FAQ fallback until **all** of the key, both rate-limit bindings and KV binding exist.
+4. Redeploy the preview branch and test an open-ended question. The free-tier Gemini API may use submitted prompts and responses to improve Google's products. Ask visitors not to put personal or confidential information in chat; lead details belong in the existing contact form or a customer-initiated WhatsApp message.
+
+`CHAT_DAILY_LIMIT` defaults to 40 AI requests per UTC day (configurable from 1 to 500). KV's eventual consistency means this is a **soft usage limit**, not an exact billing cap. Rate-limit bindings are also approximate per Cloudflare location. Google API quota and free-tier status must be verified for the actual project before launch. Avoid a billing-enabled key if zero spend is required.
+
+For local server testing, copy `.dev.vars.example` to `.dev.vars` and keep that file untracked. The example contains placeholders only. Run `node --test tests/chat.test.js` and `npm run build` to validate changes; test the Worker endpoint in a Cloudflare preview because Vite alone serves only the static UI.
+
+### Search appearance and release
+
+The existing `/favicon.png` is a 96×96 square PNG, so the original image is retained. After deployment, inspect the public favicon URL, homepage HTML and crawler access. In Google Search Console, use URL Inspection on `https://pageorigin.in/` and request indexing after production deployment; Google controls when or whether the favicon and brand spelling appear in results. Monitor Search Console queries for `PageOrigin` and `Page Origin`. Keep the brand and official Instagram name consistent; genuine project credits and relevant business profiles can strengthen brand recognition over time.
+
+Review the feature branch diff and preview before merging. To roll back after a future merge, revert the merge commit and redeploy the previous production commit. Neither this branch nor a pull request changes the production site until the production branch is merged or deployed.

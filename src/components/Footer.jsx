@@ -122,6 +122,32 @@ const policies = {
       },
     ],
   },
+
+  FAQ: {
+    introduction: 'Quick answers to common questions about PageOrigin services.',
+    sections: [
+      {
+        title: 'What does PageOrigin create?',
+        description: 'We create business websites, portfolios, landing pages, digital profiles, digital invitations, and custom websites.',
+      },
+      {
+        title: 'How much does a website cost?',
+        description: 'Our website plans start at ₹1,999 for Launch, ₹7,999 for Elevate, and ₹12,999 for Signature. The final quote depends on your requirements and chosen features.',
+      },
+      {
+        title: 'Can I see examples before choosing?',
+        description: 'Yes. Visit the Projects section to explore our website and digital invitation examples.',
+      },
+      {
+        title: 'Do you create digital wedding invitations?',
+        description: 'Yes. We create shareable digital invitations with event details, photos, and directions. Contact us with your event details for a quote.',
+      },
+      {
+        title: 'How can I request a quote?',
+        description: 'Share your project requirements through the contact form, or email us at hello@pageorigin.in. We will discuss the scope before confirming a price.',
+      },
+    ],
+  },
 };
 
 export default function Footer() {
@@ -231,7 +257,7 @@ export default function Footer() {
 
             <div className="policy-contact">
               <p>
-                Have questions about our policies?
+                {policy === 'FAQ' ? 'Still have a question?' : 'Have questions about our policies?'}
               </p>
 
               <a
