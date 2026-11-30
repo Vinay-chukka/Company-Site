@@ -32,7 +32,9 @@ export default function Chatbot({ open, onClose }) {
   const field = useRef(null);
   const pending = useRef(null);
 
-  useEffect(() => { if (open) field.current?.focus(); }, [open]);
+  useEffect(() => {
+    if (open && !window.matchMedia('(max-width: 600px)').matches) field.current?.focus();
+  }, [open]);
   useEffect(() => {
     if (open && messagesArea.current) messagesArea.current.scrollTo({ top: messagesArea.current.scrollHeight, behavior: 'smooth' });
   }, [messages, busy, open]);
@@ -72,7 +74,7 @@ export default function Chatbot({ open, onClose }) {
     setBusy(false);
     setInput('');
     setMessages([{ role: 'model', text: welcome }]);
-    field.current?.focus();
+    if (!window.matchMedia('(max-width: 600px)').matches) field.current?.focus();
   }
 
   function actionClick(action) {
