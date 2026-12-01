@@ -28,7 +28,9 @@ export default function Chatbot({ open, onClose }) {
   const [messages, setMessages] = useState([{ role: 'model', text: welcome }]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
+  const [optionsFor, setOptionsFor] = useState(null);
   const messagesArea = useRef(null);
+  const optionsPanel = useRef(null);
   const field = useRef(null);
   const pending = useRef(null);
 
@@ -38,11 +40,15 @@ export default function Chatbot({ open, onClose }) {
   useEffect(() => {
     if (open && messagesArea.current) messagesArea.current.scrollTo({ top: messagesArea.current.scrollHeight, behavior: 'smooth' });
   }, [messages, busy, open]);
+  useEffect(() => {
+    if (optionsFor !== null) optionsPanel.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [optionsFor]);
   useEffect(() => () => pending.current?.abort(), []);
 
   async function submit(value) {
     const text = value.trim();
     if (!text || busy || text.length > 800) return;
+    setOptionsFor(null);
     setInput('');
     const next = [...messages, { role: 'user', text }];
     setMessages(next);
@@ -74,6 +80,7 @@ export default function Chatbot({ open, onClose }) {
     setBusy(false);
     setInput('');
     setMessages([{ role: 'model', text: welcome }]);
+    setOptionsFor(null);
     if (!window.matchMedia('(max-width: 600px)').matches) field.current?.focus();
   }
 
@@ -92,6 +99,12 @@ export default function Chatbot({ open, onClose }) {
   const whatsappHref = whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello PageOrigin, I'm interested in your services. My requirement: ${lastRequirement.slice(0, 220)}`)}`
     : null;
+  const hasAsked = messages.some(item => item.role === 'user');
+  const actions = (inline = false) => (
+    <div ref={inline ? optionsPanel : undefined} className={'po-chat__actions' + (inline ? ' po-chat__actions--inline' : '')} aria-label="Suggested actions" id={inline ? `po-chat-options-${optionsFor}` : undefined}>
+      {quickActions.map(action => <button key={action.label} type="button" onClick={() => { setOptionsFor(null); actionClick(action); }} disabled={busy}>{action.label}</button>)}
+    </div>
+  );
 
   return (
     <section className={'po-chat' + (open ? ' po-chat--open' : '')} aria-label="PageOrigin AI Assistant" inert={!open} onKeyDown={event => { if (event.key === 'Escape') { onClose(); event.stopPropagation(); } }}>
@@ -103,12 +116,18 @@ export default function Chatbot({ open, onClose }) {
       </header>
       <div ref={messagesArea} className="po-chat__messages" role="log" aria-live="polite" aria-relevant="additions text">
         <p className="po-chat__date">PAGEORIGIN SUPPORT</p>
-        {messages.map((item, index) => <div className={'po-chat__bubble po-chat__bubble--' + item.role} key={index}><MessageText text={item.text} onNavigate={navigateToSection} /></div>)}
+        {messages.map((item, index) => item.role === 'model' && index > 0 ? (
+          <div className="po-chat__reply" key={index}>
+            <div className="po-chat__bubble po-chat__bubble--model"><MessageText text={item.text} onNavigate={navigateToSection} /></div>
+            <button className="po-chat__options-toggle" type="button" aria-expanded={optionsFor === index} aria-controls={optionsFor === index ? `po-chat-options-${index}` : undefined} onClick={() => setOptionsFor(current => current === index ? null : index)}>
+              {optionsFor === index ? 'Hide options' : 'Show options'}
+            </button>
+            {optionsFor === index && actions(true)}
+          </div>
+        ) : <div className={'po-chat__bubble po-chat__bubble--' + item.role} key={index}><MessageText text={item.text} onNavigate={navigateToSection} /></div>)}
         {busy && <div className="po-chat__bubble po-chat__bubble--model po-chat__typing" role="status" aria-label="Assistant is typing"><i /><i /><i /></div>}
       </div>
-      <div className="po-chat__actions" aria-label="Suggested actions">
-        {quickActions.map(action => <button key={action.label} type="button" onClick={() => actionClick(action)} disabled={busy}>{action.label}</button>)}
-      </div>
+      {!hasAsked && actions()}
       <form className="po-chat__form" onSubmit={event => { event.preventDefault(); submit(input); }}>
         <label className="sr-only" htmlFor="po-chat-input">Ask the PageOrigin AI Assistant</label>
         <input id="po-chat-input" ref={field} value={input} onChange={event => setInput(event.target.value)} maxLength={800} placeholder="Ask about services, pricing..." disabled={busy} tabIndex={open ? 0 : -1} />
