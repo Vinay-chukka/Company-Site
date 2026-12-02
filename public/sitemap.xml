@@ -2,9 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pageorigin.in/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
-  <url><loc>https://pageorigin.in/projects/wedding-invitation/</loc></url>
-  <url><loc>https://pageorigin.in/projects/developer-portfolio/</loc></url>
-  <url><loc>https://pageorigin.in/projects/cafe-website/</loc></url>
-  <url><loc>https://pageorigin.in/projects/startup-landing/</loc></url>
+  <url>
+    <loc>https://pageorigin.in/projects/wedding-invitation</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://pageorigin.in/projects/developer-portfolio</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://pageorigin.in/projects/cafe-website</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://pageorigin.in/projects/startup-landing</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
 </urlset>
