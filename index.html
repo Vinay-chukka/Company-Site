@@ -24,22 +24,74 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://pageorigin.in/#website",
+          "@id": "https://pageorigin.in",
           "name": "PageOrigin",
           "alternateName": "Page Origin",
-          "url": "https://pageorigin.in/",
+          "url": "https://pageorigin.in",
           "publisher": {
-            "@id": "https://pageorigin.in/#organization"
+            "@id": "https://pageorigin.in#business"
           }
         },
         {
-          "@type": "Organization",
-          "@id": "https://pageorigin.in/#organization",
+          "@type": ["ProfessionalService", "LocalBusiness"],
+          "@id": "https://pageorigin.in#business",
           "name": "PageOrigin",
           "alternateName": "Page Origin",
-          "url": "https://pageorigin.in/",
+          "url": "https://pageorigin.in",
+          "image": "https://pageorigin.inart/hero.webp",
+          "logo": "https://pageorigin.inart/brand.png",
           "description": "PageOrigin is a web design and development studio based in Hyderabad, India. We build business websites, portfolios, landing pages and digital wedding invitations.",
-          "logo": "https://pageorigin.in/art/brand.png",
+          "telephone": "+91-6304414530",
+          "priceRange": "$$",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Hyderabad",
+            "addressRegion": "Telangana",
+            "postalCode": "500072",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 17.3850,
+            "longitude": 78.4867
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Hyderabad"
+            },
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Web Design & Development Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Business Website Development"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Portfolio & Landing Page Design"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Digital Wedding Invitations"
+                }
+              }
+            ]
+          },
           "sameAs": [
             "https://www.instagram.com/pageorigin.in/"
           ]
@@ -47,6 +99,7 @@
       ]
     }
   </script>
+
 </head>
 
 <body>
